@@ -18,6 +18,8 @@ if os.path.exists(file):
     print(data.isna().sum().sum())
     print(data.isnull().sum().sum())
 
+    data = data.drop("CustomerID", axis=1)
+    data.to_csv("Clean_dataset.csv", index=False)
 
 else:
     raise FileNotFoundError(f"File {file} not found kindly check.")
