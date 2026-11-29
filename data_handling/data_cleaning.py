@@ -10,7 +10,14 @@ if os.path.exists(file):
     print(data.info())
     print(data.describe())
     print(data.isna().sum())
-    print(data.isnull().sum())
+    print(data.isnull().sum().sum())
+    print("duplicates", data.duplicated().sum())
+
+    data = data.dropna(axis=0)
+    data = data.drop_duplicates()
+    print(data.isna().sum().sum())
+    print(data.isnull().sum().sum())
+
 
 else:
     raise FileNotFoundError(f"File {file} not found kindly check.")
