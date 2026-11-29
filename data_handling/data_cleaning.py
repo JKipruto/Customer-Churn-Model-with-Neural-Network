@@ -19,6 +19,7 @@ if os.path.exists(file):
     print(data.isnull().sum().sum())
 
     data = data.drop("CustomerID", axis=1)
+    data["Churn"].astype(int)
     data.to_csv("Clean_dataset.csv", index=False)
 
 else:
