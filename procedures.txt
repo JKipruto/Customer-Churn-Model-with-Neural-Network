@@ -1,6 +1,11 @@
 data loading
 data cleaning--->checking null,NaN,outliers etc
 data analysis and exploration(EDA)--->Visualizing the dataset and gettinginsights
+      ---->checking how balance the two classes are
+      ---->Using matplotlib and seaborn
+      plots to use--->for numeric features(boxplot-->stats , histplot and kde)
+                      for cat--->(countplot and barplot)
 (I wont conduct any feature selection since I will just use the 11/10 features available)
 data splitting and preprocessing--->plit the data before any preprocessing and then loading to the torch dataloaders and stuff
+    ---->for categorical columns(ordinal encoding all except gender; gender-->(onehotencoding))
 the neural net part(I  haven't used any neaural net this i the first project on it)
