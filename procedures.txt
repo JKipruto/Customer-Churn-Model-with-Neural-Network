@@ -2,6 +2,7 @@ data loading
 data cleaning--->checking null,NaN,outliers etc
 data analysis and exploration(EDA)--->Visualizing the dataset and gettinginsights
       ---->checking how balance the two classes are
+      ---->Visualizing the class balance
       ---->Using matplotlib and seaborn
       plots to use--->for numeric features(boxplot-->stats , histplot and kde)
                       for cat--->(countplot and barplot)

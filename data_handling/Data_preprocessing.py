@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
-from sklearn.model_selection import train_test_split
+import mlflow
 
 if os.path.exists("Clean_dataset.csv"):
     data = pd.read_csv("Clean_dataset.csv")
@@ -16,7 +16,6 @@ if os.path.exists("Clean_dataset.csv"):
                      "Payment Delay", "Total Spend", "Last Interaction"]
 
     categorical_col = ["Subscription Type", "Contract Length", "Gender"]
-
 
 else:
     raise FileNotFoundError("File not found kindly check")
