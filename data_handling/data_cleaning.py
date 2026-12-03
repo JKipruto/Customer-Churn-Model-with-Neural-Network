@@ -6,6 +6,7 @@ file = "dataset.csv"
 if os.path.exists(file):
     print("file available")
     data = pd.read_csv(file)
+    print(data.columns)
     print(data.head())
     print(data.info())
     print(data.describe())
