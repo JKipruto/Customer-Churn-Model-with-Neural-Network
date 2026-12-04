@@ -7,6 +7,7 @@ if os.path.exists(file):
     print("file available")
     data = pd.read_csv(file)
     print(data.columns)
+    print(data.shape)
     print(data.head())
     print(data.info())
     print(data.describe())
@@ -21,6 +22,7 @@ if os.path.exists(file):
 
     data = data.drop("CustomerID", axis=1)
     data["Churn"].astype(int)
+    print(data.shape)
     data.to_csv("Clean_dataset.csv", index=False)
 
 else:
