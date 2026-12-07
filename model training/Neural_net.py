@@ -2,9 +2,13 @@ import joblib
 import pandas as pd
 import torch
 import torch.nn as nn
-from torch.utils.data import dataloader
-import torch.functional as F
+from torch.utils.data import DataLoader, TensorDataset
+import torch.nn.functional as F
 import torch.optim as optim
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(device)
+
 
 x_train = pd.DataFrame(joblib.load("x_train.pkl"))
 y_train = pd.DataFrame(joblib.load("y_train.pkl"))
@@ -15,7 +19,11 @@ y_test = pd.DataFrame(joblib.load("y_test.pkl"))
 print(y_test.shape)
 print(y_test.columns)
 
-x_train = torch.tensor(x_train)
-y_train = torch.tensor(y_train)
+x_train = torch.tensor(x_train.to_numpy(), dtype=torch.float32)
+y_train = torch.tensor(y_train.to_numpy(), dtype=torch.float32)
 
-print(y_train[0:4])
+x_test = torch.tensor(x_test.to_numpy(), dtype=torch.float32)
+y_test = torch.tensor(y_test.to_numpy(), dtype=torch.float32)
+
+train_data = TensorDataset(x_train, y_train)
+train_loader = DataLoader(train_data, shuffle=True, batch_size=256)
