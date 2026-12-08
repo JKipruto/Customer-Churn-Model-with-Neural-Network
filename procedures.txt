@@ -10,3 +10,6 @@ data analysis and exploration(EDA)--->Visualizing the dataset and gettinginsight
 data splitting and preprocessing--->plit the data before any preprocessing and then loading to the torch dataloaders and stuff
     ---->for categorical columns(ordinal encoding all except gender; gender-->(onehotencoding))
 the neural net part(I  haven't used any neaural net this i the first project on it)
+    ---->I will load the data and the device to use(cuda/cpu)
+    ---->Get the validation set
+    ---->put it in a tensordataset then load in a DataLoader
