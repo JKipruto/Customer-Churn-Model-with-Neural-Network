@@ -42,3 +42,21 @@ val_loader = DataLoader(val_data, batch_size=300, shuffle=False)
 
 test_data = TensorDataset(x_test, y_test)
 test_loader = DataLoader(test_data, batch_size=512, shuffle=False)
+
+
+class FFNN(nn.Module):
+    def __init__(self, input=11, hid1=64, hid2=32, dropout=0.2):
+        super(FFNN, self).__init__()
+
+        self.fc1 = nn.Linear(input, hid1)
+        self.fc2 = nn.Linear(hid1, hid2)
+        self.out = nn.Linear(hid2, 1)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x):
+        x = F.relu(self.fc1(x))
+        x = self.dropout(x)
+        x = F.relu(self.fc2(x))
+        x = self.dropout(x)
+
+        return self.out(x)
