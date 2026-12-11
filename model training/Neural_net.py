@@ -28,11 +28,13 @@ print(x_val.shape)
 x_train = torch.tensor(x_train.to_numpy(), dtype=torch.float32)
 y_train = torch.tensor(y_train.to_numpy(), dtype=torch.float32).view(-1, 1)
 
-x_val = torch.tensor(x_val.to_numpy(), dtype=torch.float32)
-y_val = torch.tensor(y_val.to_numpy(), dtype=torch.float32).view(-1, 1)
+x_val = torch.tensor(x_val.to_numpy(), dtype=torch.float32).to(device)
+y_val = torch.tensor(
+    y_val.to_numpy(), dtype=torch.float32).view(-1, 1).to(device)
 
-x_test = torch.tensor(x_test.to_numpy(), dtype=torch.float32)
-y_test = torch.tensor(y_test.to_numpy(), dtype=torch.float32).view(-1, 1)
+x_test = torch.tensor(x_test.to_numpy(), dtype=torch.float32).to(device)
+y_test = torch.tensor(
+    y_test.to_numpy(), dtype=torch.float32).view(-1, 1).to(device)
 
 train_data = TensorDataset(x_train, y_train)
 train_loader = DataLoader(train_data, shuffle=True, batch_size=256)
@@ -67,15 +69,51 @@ torch.manual_seed(seed)
 model = FFNN(input=x_train.shape[1]).to(device)
 print(model)
 
-criterion = nn.BCELoss()
+criterion = nn.BCEWithLogitsLoss()
 optimizer = optim.Adam(
     model.parameters(),
     lr=0.001
 )
 
 epochs = 100
-
-loss_list = []
+patience = 10
+best_val_loss = float("inf")
+epoch_without_improvement = 0
 
 for epoch in range(epochs):
-    pass
+    model.train()
+    running_loss = 0.0
+
+    for xb, yb in train_loader:
+        xb, yb = xb.to(device), yb.to(device)
+        optimizer.zero_grad()
+        logits = model(xb)
+        loss = criterion(logits, yb)
+        loss.backward()
+        optimizer.step()
+
+        running_loss += loss.items()*xb.shape(0)
+
+    train_loss = running_loss / len(train_loader.dataset)
+    model.eval()
+    with torch.no_grad():
+        val_logits = model(x_val)
+        val_loss = criterion(val_logits, y_val).item()
+        pred = (torch.sigmoid(val_logits) > 0.5).float()
+
+        val_recall = ((pred * y_val).sum() / y_val.sum()).item()
+    print(
+        f"Epoch {epoch+1}: train {train_loss:.4f} | val {val_loss:.4f} | recall {val_recall:.3f}")
+
+    if val_loss < best_val_loss:
+        best_val_loss = val_loss
+        epoch_with_no_improvement = 0
+        torch.save(model.state_dict(), "best_model.pt")
+
+    else:
+        epoch_with_no_improvement += 1
+        if epoch_with_no_improvement >= patience:
+            print("Out of patience hence early stopping")
+            break
+
+model.load_state_dict(torch.load("best_model.pt", map_location=device))
