@@ -92,7 +92,7 @@ for epoch in range(epochs):
         loss.backward()
         optimizer.step()
 
-        running_loss += loss.items()*xb.shape(0)
+        running_loss += loss.item()*xb.size(0)
 
     train_loss = running_loss / len(train_loader.dataset)
     model.eval()
