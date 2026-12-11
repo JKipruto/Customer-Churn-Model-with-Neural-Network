@@ -62,5 +62,20 @@ class FFNN(nn.Module):
         return self.out(x)
 
 
-model = FFNN()
+torch.manual_seed(seed)
+
+model = FFNN(input=x_train.shape[1]).to(device)
+print(model)
+
 criterion = nn.BCELoss()
+optimizer = optim.Adam(
+    model.parameters(),
+    lr=0.001
+)
+
+epochs = 100
+
+loss_list = []
+
+for epoch in range(epochs):
+    pass
