@@ -45,12 +45,14 @@ test_loader = DataLoader(test_data, batch_size=512, shuffle=False)
 
 
 class FFNN(nn.Module):
-    def __init__(self, input=11, hid1=64, hid2=32, dropout=0.2):
+    def __init__(self, input=11, hid1=64, hid2=64, hid3=64, hid4=32, dropout=0.2):
         super(FFNN, self).__init__()
 
         self.fc1 = nn.Linear(input, hid1)
         self.fc2 = nn.Linear(hid1, hid2)
-        self.out = nn.Linear(hid2, 1)
+        self.fc3 = nn.Linear(hid2, hid3)
+        self.fc4 = nn.Linear(hid3, hid4)
+        self.out = nn.Linear(hid4, 1)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x):
@@ -58,5 +60,13 @@ class FFNN(nn.Module):
         x = self.dropout(x)
         x = F.relu(self.fc2(x))
         x = self.dropout(x)
+        x = F.relu(self.fc3(x))
+        x = self.dropout(x)
+        x = F.relu(self.fc4(x))
+        x = self.dropout(x)
 
         return self.out(x)
+
+
+model = FFNN()
+criterion = nn.BCELoss()
