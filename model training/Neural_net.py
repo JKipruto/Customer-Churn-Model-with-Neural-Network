@@ -37,12 +37,6 @@ y_test = torch.tensor(y_test.to_numpy(), dtype=torch.float32).view(-1, 1)
 train_data = TensorDataset(x_train, y_train)
 train_loader = DataLoader(train_data, shuffle=True, batch_size=256)
 
-val_data = TensorDataset(x_val, y_val)
-val_loader = DataLoader(val_data, batch_size=300, shuffle=False)
-
-test_data = TensorDataset(x_test, y_test)
-test_loader = DataLoader(test_data, batch_size=512, shuffle=False)
-
 
 class FFNN(nn.Module):
     def __init__(self, input=11, hid1=64, hid2=64, hid3=64, hid4=32, dropout=0.2):
