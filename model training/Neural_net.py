@@ -29,8 +29,7 @@ x_train = torch.tensor(x_train.to_numpy(), dtype=torch.float32)
 y_train = torch.tensor(y_train.to_numpy(), dtype=torch.float32).view(-1, 1)
 
 x_val = torch.tensor(x_val.to_numpy(), dtype=torch.float32).to(device)
-y_val = torch.tensor(
-    y_val.to_numpy(), dtype=torch.float32).view(-1, 1).to(device)
+y_val = torch.tensor(y_val.to_numpy(), dtype=torch.float32).view(-1, 1).to(device)
 
 x_test = torch.tensor(x_test.to_numpy(), dtype=torch.float32).to(device)
 y_test = torch.tensor(
