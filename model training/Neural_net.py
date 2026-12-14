@@ -7,7 +7,9 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 import torch.nn.functional as F
 import torch.optim as optim
-from sklearn.metrics import accuracy_score, precision_score, f1_score, recall_score, confusion_matrix, roc_auc_score
+from torchmetrics.classification import BinaryRecall, BinaryPrecision, BinaryF1Score, BinaryAUROC, BinaryConfusionMatrix
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 seed = 42
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -118,3 +120,26 @@ for epoch in range(epochs):
             break
 
 model.load_state_dict(torch.load("best_model.pt", map_location=device))
+
+model.eval()
+with torch.no_grad():
+    test_logits = model(x_test)
+
+prob = torch.sigmoid(test_logits)
+target = y_test.int()
+
+recall = BinaryRecall().to(device)(prob, target).item()
+precision = BinaryPrecision().to(device)(prob, target).item()
+F1_Score = BinaryF1Score().to(device)(prob, target).item()
+ROC_AUC = BinaryAUROC().to(device)(prob, target).item()
+confusion_matrix = BinaryConfusionMatrix().to(
+    device)(prob, target).item().cpu().numpy()
+
+mlflow.log_metrics(
+    {
+        "Recall": recall,
+        "Precision": precision,
+        "F1_score": F1_Score,
+        "ROC_AUC": ROC_AUC
+    }
+)
