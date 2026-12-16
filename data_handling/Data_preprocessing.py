@@ -66,11 +66,14 @@ if os.path.exists("Clean_dataset.csv"):
 
     x_train = processor.fit_transform(x_train)
     x_test = processor.transform(x_test)
+    df = pd.DataFrame(x_train)
+    print(df.head())
 
     joblib.dump(x_train, "x_train.pkl")
     joblib.dump(x_test, "x_test.pkl")
     joblib.dump(y_train, "y_train.pkl")
     joblib.dump(y_test, "y_test.pkl")
+    joblib.dump(processor, "Preproocessor.pkl")
 
 else:
     raise FileNotFoundError("File not found kindly check")
