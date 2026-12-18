@@ -114,8 +114,8 @@ for epoch in range(epochs):
         torch.save(model.state_dict(), "best_model.pt")
 
     else:
-        epoch_with_no_improvement += 1
-        if epoch_with_no_improvement >= patience:
+        epoch_without_improvement += 1
+        if epoch_without_improvement >= patience:
             print("Out of patience hence early stopping")
             break
 
