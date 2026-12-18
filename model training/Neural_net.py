@@ -134,3 +134,14 @@ F1_Score = BinaryF1Score().to(device)(prob, target).item()
 ROC_AUC = BinaryAUROC().to(device)(prob, target).item()
 confusion_matrix = BinaryConfusionMatrix().to(
     device)(prob, target).item().cpu().numpy()
+
+metrics = {
+    "Recall": recall,
+    "Precision": precision,
+    "F1_Score": F1_Score,
+    "ROC_AUC": ROC_AUC
+}
+
+metrics_df = pd.DataFrame(metrics)
+print(metrics_df)
+print(confusion_matrix)
