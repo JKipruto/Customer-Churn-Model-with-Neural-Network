@@ -133,7 +133,7 @@ precision = BinaryPrecision().to(device)(prob, target).item()
 F1_Score = BinaryF1Score().to(device)(prob, target).item()
 ROC_AUC = BinaryAUROC().to(device)(prob, target).item()
 confusion_matrix = BinaryConfusionMatrix().to(
-    device)(prob, target).item().cpu().numpy()
+    device)(prob, target).cpu().numpy()
 
 metrics = {
     "Recall": recall,
@@ -142,6 +142,20 @@ metrics = {
     "ROC_AUC": ROC_AUC
 }
 
-metrics_df = pd.DataFrame(metrics)
+mlflow.log_metrics(metrics)
+
+metrics_df = pd.DataFrame(metrics, index=["Test"])
 print(metrics_df)
 print(confusion_matrix)
+
+mlflow.set_experiment("Confusion Matrix Heatmap")
+with mlflow.start_run(run_name="Confusion_matrix_heatmap"):
+    plt.figure(figsize=(6, 6))
+    plt.title("Confusion Heatmap for the Neural Network")
+    sns.heatmap(confusion_matrix, annot=True, fmt="d", cmap="Blues", xticklabels=[
+                "Stay", "Churned"], yticklabels=["Stay", "Churned"])
+    plt.xlabel("Predicted")
+    plt.ylabel("Actual")
+    mlflow.log_figure(
+        plt.gcf(), "evaluation/Confusion_matrix_for_neural_net.png")
+    plt.show()
