@@ -1,6 +1,7 @@
 import joblib
 import pandas as pd
 import mlflow
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 import torch
 import torch.nn as nn
@@ -160,12 +161,21 @@ with mlflow.start_run(run_name="Confusion_matrix_heatmap"):
         plt.gcf(), "evaluation/Confusion_matrix_for_neural_net.png")
     plt.show()
 
+print(Path.cwd())
+print((Path.cwd().parent / "Artifacts").exists())
+print((Path.cwd() / "Customer churn" / "Artifacts").exists())
+
+ARTIFACTS = Path.cwd().parent / "Artifacts"
+print(Path.cwd())
+print(ARTIFACTS.exists())
+
 torch.save(
     {
-        "state_dict": model.state_dict,
+        "state_dict": model.state_dict(),
         "input_size": x_train.shape[1],
         "hidden_sizes": (64, 64, 64, 32),
         "dropout": 0.2,
-        "Threshold": 0.5
-    }, "Artifacts/churn_model.pt"
+        "threshold": 0.5,
+    },
+    ARTIFACTS / "churn_model.pt",
 )
