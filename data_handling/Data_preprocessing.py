@@ -73,7 +73,7 @@ if os.path.exists("Clean_dataset.csv"):
     joblib.dump(x_test, "x_test.pkl")
     joblib.dump(y_train, "y_train.pkl")
     joblib.dump(y_test, "y_test.pkl")
-    joblib.dump(processor, "Preproocessor.pkl")
+    joblib.dump(processor, "Artifacts/Preprocessor.pkl")
 
 else:
     raise FileNotFoundError("File not found kindly check")
