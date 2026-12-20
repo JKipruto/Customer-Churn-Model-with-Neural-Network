@@ -159,3 +159,13 @@ with mlflow.start_run(run_name="Confusion_matrix_heatmap"):
     mlflow.log_figure(
         plt.gcf(), "evaluation/Confusion_matrix_for_neural_net.png")
     plt.show()
+
+torch.save(
+    {
+        "state_dict": model.state_dict,
+        "input_size": x_train.shape[1],
+        "hidden_sizes": (64, 64, 64, 32),
+        "dropout": 0.2,
+        "Threshold": 0.5
+    }, "Artifacts/churn_model.pt"
+)
