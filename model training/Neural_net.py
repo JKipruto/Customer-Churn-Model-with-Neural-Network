@@ -11,6 +11,7 @@ import torch.optim as optim
 from torchmetrics.classification import BinaryRecall, BinaryPrecision, BinaryF1Score, BinaryAUROC, BinaryConfusionMatrix
 import matplotlib.pyplot as plt
 import seaborn as sns
+from sklearn.neural_network import MLPClassifier
 
 seed = 42
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -41,11 +42,11 @@ y_test = torch.tensor(
     y_test.to_numpy(), dtype=torch.float32).view(-1, 1).to(device)
 
 train_data = TensorDataset(x_train, y_train)
-train_loader = DataLoader(train_data, shuffle=True, batch_size=256)
+train_loader = DataLoader(train_data, shuffle=True, batch_size=100)
 
 
 class FFNN(nn.Module):
-    def __init__(self, input=11, hid1=64, hid2=64, hid3=64, hid4=32, dropout=0.2):
+    def __init__(self, input=11, hid1=64, hid2=64, hid3=64, hid4=32, dropout=0.5):
         super(FFNN, self).__init__()
 
         self.fc1 = nn.Linear(input, hid1)
