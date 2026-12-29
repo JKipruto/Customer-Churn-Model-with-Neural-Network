@@ -146,14 +146,13 @@ metrics = {
     "ROC_AUC": ROC_AUC
 }
 
-mlflow.log_metrics(metrics)
-
 metrics_df = pd.DataFrame(metrics, index=["Test"])
 print(metrics_df)
 print(confusion_matrix)
 
 mlflow.set_experiment("Confusion Matrix Heatmap")
-with mlflow.start_run(run_name="Confusion_matrix_heatmap"):
+with mlflow.start_run(run_name="Confusion_matrix_heatmap_outside_the_notebook"):
+    mlflow.log_metrics(metrics)
     plt.figure(figsize=(6, 6))
     plt.title("Confusion Heatmap for the Neural Network")
     sns.heatmap(confusion_matrix, annot=True, fmt="d", cmap="Blues", xticklabels=[
