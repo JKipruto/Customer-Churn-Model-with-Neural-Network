@@ -1,6 +1,7 @@
 import joblib
 import pandas as pd
 import mlflow
+import sys
 from pathlib import Path
 from sklearn.model_selection import train_test_split
 import torch
@@ -13,6 +14,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.neural_network import MLPClassifier
 
+print(sys.executable)
 seed = 42
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(device)
