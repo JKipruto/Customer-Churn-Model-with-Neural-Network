@@ -48,7 +48,7 @@ train_loader = DataLoader(train_data, shuffle=True, batch_size=4000)
 
 
 class FFNN(nn.Module):
-    def __init__(self, input=11, hid1=64, hid2=64, hid3=64, hid4=32, dropout=0.5):
+    def __init__(self, input=11, hid1=64, hid2=72, hid3=64, hid4=32, dropout=0.5):
         super(FFNN, self).__init__()
 
         self.fc1 = nn.Linear(input, hid1)
@@ -82,8 +82,8 @@ optimizer = optim.Adam(
     lr=0.001
 )
 
-epochs = 100
-patience = 10
+epochs = 50
+patience = 5
 best_val_loss = float("inf")
 epoch_without_improvement = 0
 
