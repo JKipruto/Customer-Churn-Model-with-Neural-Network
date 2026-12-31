@@ -24,7 +24,7 @@ n_est = np.arange(100, 1000, 10)
 subsample = np.linspace(0.6, 1.0, 5)
 reg_alpha = np.arange(0, 10)
 reg_lambda = np.logspace(-2, 1, 10)
-colsample_bytree = np.range(0.6, 1.0)
+colsample_bytree = np.arange(0.6, 1.0)
 
 
 models_tuning = {
