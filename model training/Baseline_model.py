@@ -3,7 +3,7 @@ import mlflow
 import numpy as np
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold
+from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold, train_test_split
 from sklearn.metrics import accuracy_score, precision_score, recall_score
 from xgboost import XGBClassifier
 
@@ -39,3 +39,37 @@ models_tuning = {
                                                                                            "model__reg_lambda": reg_lambda,
                                                                                            "model__colsample_bytree": colsample_bytree}, 12)
 }
+x_tune, _, y_tune, _ = train_test_split(
+    x_train, y_train, stratify=y_train, random_state=random, test_size=0.2)
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=random
+)
+
+search_cv_est = {}
+tune_val = {}
+for name, (model, kind, params, iter) in models_tuning.items():
+    if kind == "grid":
+        search_cv = GridSearchCV(
+            estimator=model,
+            param_grid=params,
+            cv=cv,
+            n_jobs=2,
+            verbose=2
+        )
+
+    else:
+        search_cv = RandomizedSearchCV(
+            estimator=model,
+            param_distributions=params,
+            n_iter=iter,
+            scoring="f1",
+            n_jobs=2,
+            verbose=3,
+            random_state=random
+        )
+
+    search_cv.fit(x_tune, y_tune)
+    search_cv_est[name] = search_cv.best_estimator_
+    tune_val[name] = search_cv.best_params_
